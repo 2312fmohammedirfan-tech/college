@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Management System | Academic Admin Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SmartSMS</div>
+          <div class="brand-subtitle">Student Management</div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Core Modules</div>
+        <button class="nav-link active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Admin Dashboard</span>
+        </button>
+
+        <button class="nav-link" data-view="students" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Student Management</span>
+        </button>
+
+        <button class="nav-link" data-view="attendance" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <path d="M9 16l2 2 4-4" />
+          </svg>
+          <span>Attendance</span>
+        </button>
+
+        <button class="nav-link" data-view="marks" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          <span>Marks &amp; Grades</span>
+        </button>
+
+        <button class="nav-link" data-view="departments" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l8-4v18" />
+            <path d="M19 21V11l-6-4" />
+            <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+          </svg>
+          <span>Departments</span>
+        </button>
+
+        <button class="nav-link" data-view="reports" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>Reports &amp; Printing</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-status-card">
+          <div class="db-status-row">
+            <span class="status-dot" id="db-status-dot"></span>
+            <span id="db-status-text">SQLite Connected</span>
+          </div>
+          <div class="db-status-meta">Academic Year 2026–27</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Admin Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Campus overview, real-time academic metrics, and quick actions</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <form id="global-search-form" class="global-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="global-search-input"
+              placeholder="Search student by name or roll no..."
+              aria-label="Global student search"
+            />
+          </form>
+
+          <button id="topbar-quick-add-student" class="btn btn-primary" type="button">
+            <span>+ Enroll Student</span>
+          </button>
+
+          <div class="admin-pill" title="System Administrator">
+            <span class="admin-avatar">AD</span>
+            <span class="admin-info">
+              <strong>Admin</strong>
+              <small>Controller</small>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Module Views -->
+      <main class="content-container">
+        <!-- ==================== 1. ADMIN DASHBOARD ==================== -->
+        <section id="view-dashboard" class="module-view active">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Students</span>
+                <span class="kpi-icon kpi-icon-purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-total-students">0</div>
+              <div class="kpi-meta" id="kpi-students-meta">Loading enrollment...</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Departments &amp; Subjects</span>
+                <span class="kpi-icon kpi-icon-indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-total-departments">0</div>
+              <div class="kpi-meta" id="kpi-departments-meta">Loading departments...</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Attendance Rate</span>
+                <span class="kpi-icon kpi-icon-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-attendance-rate">0%</div>
+              <div class="kpi-meta" id="kpi-attendance-meta">Loading attendance...</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Average Exam Score</span>
+                <span class="kpi-icon kpi-icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-average-score">0%</div>
+              <div class="kpi-meta" id="kpi-marks-meta">Loading exam metrics...</div>
+            </article>
+          </div>
+
+          <!-- Quick Action Strip -->
+          <div class="card quick-actions-card">
+            <div class="quick-actions-header">
+              <div>
+                <h3>Quick Administrative Actions</h3>
+                <p>Jump directly to common daily academic operations</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="dash-refresh-btn" type="button">Refresh Metrics</button>
+            </div>
+            <div class="quick-actions-grid">
+              <button class="quick-action-btn" id="qa-enroll-student" type="button">
+                <span class="qa-badge">+</span>
+                <span>Enroll Student</span>
+              </button>
+              <button class="quick-action-btn" id="qa-mark-attendance" type="button">
+                <span class="qa-badge">&#10003;</span>
+                <span>Mark Attendance</span>
+              </button>
+              <button class="quick-action-btn" id="qa-enter-marks" type="button">
+                <span class="qa-badge">A+</span>
+                <span>Enter Exam Marks</span>
+              </button>
+              <button class="quick-action-btn" id="qa-add-department" type="button">
+                <span class="qa-badge">&#9881;</span>
+                <span>Add Department</span>
+              </button>
+              <button class="quick-action-btn" id="qa-print-reports" type="button">
+                <span class="qa-badge">&#128424;</span>
+                <span>Generate &amp; Print Report</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Analytics Row 1 -->
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Department Enrollment &amp; Performance</h3>
+                  <p class="card-subtitle">Active students vs intake capacity and mean academic score</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-nav-target="departments" type="button">Manage</button>
+              </div>
+              <div id="dash-dept-bars" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Attendance Trend</h3>
+                  <p class="card-subtitle">Daily campus attendance percentage and status split</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-nav-target="attendance" type="button">Open Roster</button>
+              </div>
+              <div id="dash-attendance-trend" class="trend-chart"></div>
+              <div id="dash-attendance-pills" class="status-pill-row"></div>
+            </div>
+          </div>
+
+          <!-- Analytics Row 2 -->
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Grade Distribution</h3>
+                  <p class="card-subtitle">Across all evaluated semester assessments</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-nav-target="marks" type="button">All Marks</button>
+              </div>
+              <div id="dash-grade-distribution" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Top Performing Students</h3>
+                  <p class="card-subtitle">Ranked by average exam percentage (click to inspect)</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-nav-target="students" type="button">Directory</button>
+              </div>
+              <div id="dash-top-students" class="leaderboard-list"></div>
+            </div>
+          </div>
+
+          <!-- Alerts & Activity Feed -->
+          <div class="dashboard-grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Low Attendance Alerts (&lt; 75%)</h3>
+                  <p class="card-subtitle">Active students below minimum attendance requirement</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="dash-view-defaulters-btn" type="button">Shortage List</button>
+              </div>
+              <div id="dash-low-attendance" class="alert-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Recent Activity Log</h3>
+                  <p class="card-subtitle">Live audit trail saved in SQLite</p>
+                </div>
+              </div>
+              <div id="dash-activity-log" class="activity-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. STUDENT MANAGEMENT ==================== -->
+        <section id="view-students" class="module-view">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="student-search" class="form-control" placeholder="Search roll no, name, email, phone..." />
+                <select id="student-filter-dept" class="form-control">
+                  <option value="">All Departments</option>
+                </select>
+                <select id="student-filter-sem" class="form-control">
+                  <option value="">All Semesters</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+                <select id="student-filter-status" class="form-control">
+                  <option value="">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Graduated">Graduated</option>
+                  <option value="Suspended">Suspended</option>
+                </select>
+                <button id="student-reset-filters" class="btn btn-ghost" type="button">Reset</button>
+              </div>
+              <div class="toolbar-actions">
+                <button id="export-students-csv" class="btn btn-outline" type="button">Export CSV</button>
+                <button id="add-student-btn" class="btn btn-primary" type="button">+ Enroll Student</button>
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span id="students-count-label">Showing 0 students</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Roll Number</th>
+                    <th>Student Details</th>
+                    <th>Department</th>
+                    <th>Sem</th>
+                    <th>Attendance</th>
+                    <th>Avg Score</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. ATTENDANCE MANAGEMENT ==================== -->
+        <section id="view-attendance" class="module-view">
+          <div class="subtabs">
+            <button class="subtab-btn active" data-att-tab="mark" type="button">Mark Attendance</button>
+            <button class="subtab-btn" data-att-tab="history" type="button">Attendance History</button>
+            <button class="subtab-btn" data-att-tab="defaulters" type="button">Shortage Alerts (&lt;75%)</button>
+          </div>
+
+          <!-- Subtab A: Mark Attendance -->
+          <div id="att-tab-mark" class="subtab-panel active">
+            <div class="card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <div class="field-inline">
+                    <label for="att-date">Date</label>
+                    <input type="date" id="att-date" class="form-control" />
+                  </div>
+                  <div class="field-inline">
+                    <label for="att-dept">Department</label>
+                    <select id="att-dept" class="form-control">
+                      <option value="">All Departments</option>
+                    </select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="att-sem">Semester</label>
+                    <select id="att-sem" class="form-control">
+                      <option value="">All Semesters</option>
+                      <option value="1">Sem 1</option>
+                      <option value="2">Sem 2</option>
+                      <option value="3">Sem 3</option>
+                      <option value="4">Sem 4</option>
+                      <option value="5">Sem 5</option>
+                      <option value="6">Sem 6</option>
+                      <option value="7">Sem 7</option>
+                      <option value="8">Sem 8</option>
+                    </select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="att-subject">Subject</label>
+                    <select id="att-subject" class="form-control">
+                      <option value="">General Daily Roll Call</option>
+                    </select>
+                  </div>
+                  <button id="att-load-roster-btn" class="btn btn-outline" type="button">Load Roster</button>
+                </div>
+
+                <div class="toolbar-actions">
+                  <button id="att-mark-all-present" class="btn btn-soft" type="button">All Present</button>
+                  <button id="att-mark-all-absent" class="btn btn-ghost" type="button">All Absent</button>
+                  <button id="att-save-bulk-btn" class="btn btn-primary" type="button">Save Attendance</button>
+                </div>
+              </div>
+
+              <div class="table-meta-bar">
+                <span id="att-roster-summary">Select date &amp; filters to mark attendance</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Roll No</th>
+                      <th>Student Name</th>
+                      <th>Dept / Sem</th>
+                      <th>Attendance Status</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="att-roster-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab B: Attendance History -->
+          <div id="att-tab-history" class="subtab-panel">
+            <div class="card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input type="search" id="att-hist-search" class="form-control" placeholder="Search student or subject..." />
+                  <input type="date" id="att-hist-from" class="form-control" title="From Date" />
+                  <input type="date" id="att-hist-to" class="form-control" title="To Date" />
+                  <select id="att-hist-dept" class="form-control">
+                    <option value="">All Departments</option>
+                  </select>
+                  <select id="att-hist-status" class="form-control">
+                    <option value="">All Statuses</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                    <option value="Excused">Excused</option>
+                  </select>
+                  <button id="att-hist-reset" class="btn btn-ghost" type="button">Reset</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="export-attendance-csv" class="btn btn-outline" type="button">Export CSV</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Roll No</th>
+                      <th>Student</th>
+                      <th>Dept</th>
+                      <th>Subject</th>
+                      <th>Status</th>
+                      <th>Remarks</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="att-history-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab C: Defaulters -->
+          <div id="att-tab-defaulters" class="subtab-panel">
+            <div class="card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <select id="att-def-dept" class="form-control">
+                    <option value="">All Departments</option>
+                  </select>
+                  <select id="att-def-threshold" class="form-control">
+                    <option value="75">Below 75% (Standard)</option>
+                    <option value="65">Below 65% (Critical)</option>
+                    <option value="80">Below 80% (Warning)</option>
+                  </select>
+                  <button id="att-def-refresh" class="btn btn-outline" type="button">Apply</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="export-defaulters-csv" class="btn btn-outline" type="button">Export Shortage List</button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Roll No</th>
+                      <th>Student Name</th>
+                      <th>Dept / Sem</th>
+                      <th>Contact</th>
+                      <th>Attended / Total</th>
+                      <th>Attendance %</th>
+                      <th class="text-right">Profile</th>
+                    </tr>
+                  </thead>
+                  <tbody id="att-defaulters-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. MARKS MANAGEMENT ==================== -->
+        <section id="view-marks" class="module-view">
+          <div class="subtabs">
+            <button class="subtab-btn active" data-marks-tab="ledger" type="button">Marks Ledger</button>
+            <button class="subtab-btn" data-marks-tab="bulk" type="button">Bulk Class Entry</button>
+          </div>
+
+          <!-- Subtab A: Marks Ledger -->
+          <div id="marks-tab-ledger" class="subtab-panel active">
+            <div class="card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <input type="search" id="marks-search" class="form-control" placeholder="Search student or subject..." />
+                  <select id="marks-filter-dept" class="form-control">
+                    <option value="">All Departments</option>
+                  </select>
+                  <select id="marks-filter-sem" class="form-control">
+                    <option value="">All Semesters</option>
+                    <option value="1">Sem 1</option>
+                    <option value="2">Sem 2</option>
+                    <option value="3">Sem 3</option>
+                    <option value="4">Sem 4</option>
+                    <option value="5">Sem 5</option>
+                    <option value="6">Sem 6</option>
+                    <option value="7">Sem 7</option>
+                    <option value="8">Sem 8</option>
+                  </select>
+                  <select id="marks-filter-subject" class="form-control">
+                    <option value="">All Subjects</option>
+                  </select>
+                  <select id="marks-filter-exam" class="form-control">
+                    <option value="">All Exam Types</option>
+                    <option value="Internal 1">Internal 1</option>
+                    <option value="Internal 2">Internal 2</option>
+                    <option value="Mid-Term">Mid-Term</option>
+                    <option value="Final Exam">Final Exam</option>
+                    <option value="Practical">Practical</option>
+                    <option value="Assignment">Assignment</option>
+                  </select>
+                  <button id="marks-reset-filters" class="btn btn-ghost" type="button">Reset</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="export-marks-csv" class="btn btn-outline" type="button">Export CSV</button>
+                  <button id="add-mark-btn" class="btn btn-primary" type="button">+ Add Marks</button>
+                </div>
+              </div>
+
+              <div class="table-meta-bar">
+                <span id="marks-count-label">Showing 0 mark entries</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Dept / Sem</th>
+                      <th>Subject</th>
+                      <th>Exam Type</th>
+                      <th>Score</th>
+                      <th>Percentage</th>
+                      <th>Grade</th>
+                      <th>Result</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="marks-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab B: Bulk Class Marks Entry -->
+          <div id="marks-tab-bulk" class="subtab-panel">
+            <div class="card">
+              <div class="toolbar">
+                <div class="toolbar-filters">
+                  <div class="field-inline">
+                    <label for="bulk-marks-dept">Department</label>
+                    <select id="bulk-marks-dept" class="form-control"></select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="bulk-marks-sem">Semester</label>
+                    <select id="bulk-marks-sem" class="form-control">
+                      <option value="1">Semester 1</option>
+                      <option value="2">Semester 2</option>
+                      <option value="3">Semester 3</option>
+                      <option value="4">Semester 4</option>
+                      <option value="5" selected>Semester 5</option>
+                      <option value="6">Semester 6</option>
+                      <option value="7">Semester 7</option>
+                      <option value="8">Semester 8</option>
+                    </select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="bulk-marks-subject">Subject</label>
+                    <select id="bulk-marks-subject" class="form-control"></select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="bulk-marks-exam">Exam Type</label>
+                    <select id="bulk-marks-exam" class="form-control">
+                      <option value="Internal 1">Internal 1</option>
+                      <option value="Internal 2">Internal 2</option>
+                      <option value="Mid-Term">Mid-Term</option>
+                      <option value="Final Exam" selected>Final Exam</option>
+                      <option value="Practical">Practical</option>
+                      <option value="Assignment">Assignment</option>
+                    </select>
+                  </div>
+                  <div class="field-inline">
+                    <label for="bulk-marks-max">Max Marks</label>
+                    <input type="number" id="bulk-marks-max" class="form-control input-narrow" value="100" min="1" max="500" />
+                  </div>
+                  <div class="field-inline">
+                    <label for="bulk-marks-date">Date</label>
+                    <input type="date" id="bulk-marks-date" class="form-control" />
+                  </div>
+                  <button id="bulk-marks-load-btn" class="btn btn-outline" type="button">Load Class Sheet</button>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="bulk-marks-save-btn" class="btn btn-primary" type="button">Save All Marks</button>
+                </div>
+              </div>
+
+              <div class="table-meta-bar">
+                <span id="bulk-marks-summary">Choose Department, Semester, Subject &amp; Exam Type and click Load Class Sheet</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Roll Number</th>
+                      <th>Student Name</th>
+                      <th>Marks Obtained</th>
+                      <th>Live % &amp; Grade</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bulk-marks-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. DEPARTMENT MANAGEMENT ==================== -->
+        <section id="view-departments" class="module-view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Academic Departments</h3>
+                <p class="card-subtitle">Manage departments, HODs, campus buildings, and seat intake</p>
+              </div>
+              <div class="toolbar-actions">
+                <input type="search" id="dept-search" class="form-control" placeholder="Search departments or HOD..." />
+                <button id="add-dept-btn" class="btn btn-primary" type="button">+ Add Department</button>
+              </div>
+            </div>
+            <div id="departments-grid" class="dept-cards-grid"></div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+              <div>
+                <h3>Subjects Curriculum</h3>
+                <p class="card-subtitle">Configure department-wise subjects used across Attendance and Marks</p>
+              </div>
+              <div class="toolbar-actions">
+                <select id="subj-filter-dept" class="form-control">
+                  <option value="">All Departments</option>
+                </select>
+                <select id="subj-filter-sem" class="form-control">
+                  <option value="">All Semesters</option>
+                  <option value="1">Sem 1</option>
+                  <option value="2">Sem 2</option>
+                  <option value="3">Sem 3</option>
+                  <option value="4">Sem 4</option>
+                  <option value="5">Sem 5</option>
+                  <option value="6">Sem 6</option>
+                  <option value="7">Sem 7</option>
+                  <option value="8">Sem 8</option>
+                </select>
+                <button id="add-subject-btn" class="btn btn-outline" type="button">+ Add Subject</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Subject Code</th>
+                    <th>Subject Name</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Credits</th>
+                    <th>Max Marks</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="subjects-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. REPORTS AND PRINTING ==================== -->
+        <section id="view-reports" class="module-view">
+          <div class="card no-print">
+            <div class="card-header">
+              <div>
+                <h3>Report Generator &amp; Print Studio</h3>
+                <p class="card-subtitle">Choose a report template, customize filters, export CSV, or print cleanly</p>
+              </div>
+              <div class="toolbar-actions">
+                <button id="report-export-csv-btn" class="btn btn-outline" type="button">Export CSV</button>
+                <button id="report-print-btn" class="btn btn-primary" type="button">Print / Save PDF</button>
+              </div>
+            </div>
+
+            <div class="report-types-grid">
+              <button class="report-type-card active" data-report-type="transcript" type="button">
+                <strong>Student Transcript</strong>
+                <span>Individual academic report card, attendance &amp; CGPA</span>
+              </button>
+              <button class="report-type-card" data-report-type="department" type="button">
+                <strong>Department Summary</strong>
+                <span>Enrollment, capacity, attendance &amp; pass rates</span>
+              </button>
+              <button class="report-type-card" data-report-type="attendance" type="button">
+                <strong>Attendance Compliance</strong>
+                <span>Period-wise class count &amp; 75% eligibility list</span>
+              </button>
+              <button class="report-type-card" data-report-type="marks" type="button">
+                <strong>Exam Merit List</strong>
+                <span>Ranked student scores, percentages &amp; grades</span>
+              </button>
+            </div>
+
+            <div id="report-filters-bar" class="report-filters-bar">
+              <!-- Populated dynamically based on report type -->
+            </div>
+          </div>
+
+          <!-- Printable Document Container -->
+          <div id="printable-report-area" class="printable-paper">
+            <div class="empty-state">Select report parameters and click Generate Preview.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Student Add/Edit Modal -->
+  <div id="student-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+      <div class="modal-header">
+        <h2 id="student-modal-title">Enroll New Student</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="student-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="student-form" class="modal-body">
+        <input type="hidden" id="st-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="st-roll">Roll Number *</label>
+            <input type="text" id="st-roll" class="form-control" placeholder="e.g. CSE2026001" required />
+          </div>
+          <div class="form-group">
+            <label for="st-name">Full Name *</label>
+            <input type="text" id="st-name" class="form-control" placeholder="Enter student full name" required />
+          </div>
+          <div class="form-group">
+            <label for="st-email">Email Address *</label>
+            <input type="email" id="st-email" class="form-control" placeholder="student@smartcampus.edu" required />
+          </div>
+          <div class="form-group">
+            <label for="st-phone">Phone Number</label>
+            <input type="text" id="st-phone" class="form-control" placeholder="+91-98XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label for="st-dept">Department *</label>
+            <select id="st-dept" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="st-sem">Semester *</label>
+            <select id="st-sem" class="form-control" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="st-adm-year">Admission Year *</label>
+            <input type="number" id="st-adm-year" class="form-control" value="2026" min="2000" max="2099" required />
+          </div>
+          <div class="form-group">
+            <label for="st-status">Status *</label>
+            <select id="st-status" class="form-control" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Graduated">Graduated</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="st-gender">Gender</label>
+            <select id="st-gender" class="form-control">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="st-dob">Date of Birth</label>
+            <input type="date" id="st-dob" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="st-guardian-name">Guardian Name</label>
+            <input type="text" id="st-guardian-name" class="form-control" placeholder="Parent / Guardian full name" />
+          </div>
+          <div class="form-group">
+            <label for="st-guardian-phone">Guardian Phone</label>
+            <input type="text" id="st-guardian-phone" class="form-control" placeholder="+91-98XXXXXXXX" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="st-address">Residential Address</label>
+          <textarea id="st-address" class="form-control" rows="2" placeholder="Street, City, State"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="student-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="st-submit-btn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Profile Drawer/Modal -->
+  <div id="student-profile-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-xl" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">Student Academic Profile</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="student-profile-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="student-profile-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="student-profile-modal" type="button">Close</button>
+        <button class="btn btn-primary" id="profile-open-transcript-btn" type="button">Open Printable Transcript</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Department Add/Edit Modal -->
+  <div id="dept-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title">
+      <div class="modal-header">
+        <h2 id="dept-modal-title">Add Department</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="dept-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="dept-form" class="modal-body">
+        <input type="hidden" id="dept-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="dept-code">Department Code *</label>
+            <input type="text" id="dept-code" class="form-control" placeholder="e.g. CSE" required />
+          </div>
+          <div class="form-group">
+            <label for="dept-capacity">Intake Capacity *</label>
+            <input type="number" id="dept-capacity" class="form-control" value="60" min="1" max="1000" required />
+          </div>
+          <div class="form-group form-span-2">
+            <label for="dept-name">Department Name *</label>
+            <input type="text" id="dept-name" class="form-control" placeholder="e.g. Computer Science & Engineering" required />
+          </div>
+          <div class="form-group">
+            <label for="dept-hod">Head of Department (HOD) *</label>
+            <input type="text" id="dept-hod" class="form-control" placeholder="Dr. Name" required />
+          </div>
+          <div class="form-group">
+            <label for="dept-est">Established Year</label>
+            <input type="number" id="dept-est" class="form-control" placeholder="2015" min="1900" max="2099" />
+          </div>
+          <div class="form-group">
+            <label for="dept-email">Department Email</label>
+            <input type="email" id="dept-email" class="form-control" placeholder="dept@smartcampus.edu" />
+          </div>
+          <div class="form-group">
+            <label for="dept-phone">Office Phone</label>
+            <input type="text" id="dept-phone" class="form-control" placeholder="+91-XXXXXXXXXX" />
+          </div>
+          <div class="form-group form-span-2">
+            <label for="dept-building">Building / Block Location</label>
+            <input type="text" id="dept-building" class="form-control" placeholder="Block A - Innovation Tower" />
+          </div>
+          <div class="form-group form-span-2">
+            <label for="dept-desc">Description</label>
+            <textarea id="dept-desc" class="form-control" rows="2" placeholder="Overview of specialization and labs"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="dept-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Department</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subject Add/Edit Modal -->
+  <div id="subject-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title">
+      <div class="modal-header">
+        <h2 id="subject-modal-title">Add Subject</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="subject-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="subject-form" class="modal-body">
+        <input type="hidden" id="subj-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="subj-dept">Department *</label>
+            <select id="subj-dept" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="subj-sem">Semester *</label>
+            <select id="subj-sem" class="form-control" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="subj-code">Subject Code *</label>
+            <input type="text" id="subj-code" class="form-control" placeholder="e.g. CS703" required />
+          </div>
+          <div class="form-group">
+            <label for="subj-credits">Credits *</label>
+            <input type="number" id="subj-credits" class="form-control" value="4" min="1" max="10" required />
+          </div>
+          <div class="form-group form-span-2">
+            <label for="subj-name">Subject Name *</label>
+            <input type="text" id="subj-name" class="form-control" placeholder="e.g. Compiler Design" required />
+          </div>
+          <div class="form-group">
+            <label for="subj-max-marks">Default Max Marks *</label>
+            <input type="number" id="subj-max-marks" class="form-control" value="100" min="1" max="500" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="subject-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mark Add/Edit Modal -->
+  <div id="mark-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mark-modal-title">
+      <div class="modal-header">
+        <h2 id="mark-modal-title">Record Student Marks</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="mark-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="mark-form" class="modal-body">
+        <input type="hidden" id="mk-id" />
+        <div class="form-grid-2">
+          <div class="form-group form-span-2">
+            <label for="mk-student">Student *</label>
+            <select id="mk-student" class="form-control" required></select>
+          </div>
+          <div class="form-group form-span-2">
+            <label for="mk-subject">Subject *</label>
+            <select id="mk-subject" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="mk-semester">Semester *</label>
+            <select id="mk-semester" class="form-control" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mk-exam-type">Exam Type *</label>
+            <select id="mk-exam-type" class="form-control" required>
+              <option value="Internal 1">Internal 1</option>
+              <option value="Internal 2">Internal 2</option>
+              <option value="Mid-Term">Mid-Term</option>
+              <option value="Final Exam">Final Exam</option>
+              <option value="Practical">Practical</option>
+              <option value="Assignment">Assignment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mk-obtained">Marks Obtained *</label>
+            <input type="number" step="0.5" min="0" id="mk-obtained" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="mk-max">Maximum Marks *</label>
+            <input type="number" step="0.5" min="1" id="mk-max" class="form-control" value="100" required />
+          </div>
+          <div class="form-group">
+            <label for="mk-date">Evaluation Date</label>
+            <input type="date" id="mk-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Live Preview</label>
+            <div id="mk-live-preview" class="live-grade-preview">Enter marks to preview grade</div>
+          </div>
+          <div class="form-group form-span-2">
+            <label for="mk-remarks">Remarks</label>
+            <input type="text" id="mk-remarks" class="form-control" placeholder="Optional evaluator notes" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="mark-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Marks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Attendance Record Edit Modal -->
+  <div id="att-edit-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="att-edit-title">
+      <div class="modal-header">
+        <h2 id="att-edit-title">Edit Attendance Entry</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="att-edit-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="att-edit-form" class="modal-body">
+        <input type="hidden" id="att-edit-id" />
+        <p id="att-edit-info" class="modal-info-text"></p>
+        <div class="form-group">
+          <label for="att-edit-status">Status *</label>
+          <select id="att-edit-status" class="form-control" required>
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Late">Late</option>
+            <option value="Excused">Excused</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="att-edit-remarks">Remarks</label>
+          <input type="text" id="att-edit-remarks" class="form-control" placeholder="Optional reason or note" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="att-edit-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Update Attendance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div id="confirm-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-header">
+        <h2 id="confirm-title">Confirm Action</h2>
+        <button class="icon-btn modal-close-btn" data-close-modal="confirm-modal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="modal-info-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="confirm-modal" type="button">Cancel</button>
+        <button class="btn btn-danger" id="confirm-proceed-btn" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/students.js"></script>
+  <script defer src="/js/attendance.js"></script>
+  <script defer src="/js/marks.js"></script>
+  <script defer src="/js/departments.js"></script>
+  <script defer src="/js/reports.js"></script>
+  <script defer src="/js/app.js"></script>
+</body>
+</html>

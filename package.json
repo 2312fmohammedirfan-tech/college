@@ -1,0 +1,22 @@
+{
+  "name": "smart-student-management-system",
+  "version": "1.0.0",
+  "description": "Smart Student Management System (SSMS) - College Final-Year Project built with Node.js, Express.js, SQLite, HTML, CSS, and JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "student-management-system",
+    "express",
+    "sqlite",
+    "college-project",
+    "admin-dashboard"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}
